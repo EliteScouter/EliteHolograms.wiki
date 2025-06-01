@@ -16,7 +16,7 @@ Follow these steps to install Elite Holograms on your Minecraft server:
 ## Installation Steps
 
 1.  **Download the Correct Mod Version:**
-    *   Go to the [Elite Holograms CurseForge Page](link-to-your-curseforge-page).
+    *   Go to the [Elite Holograms CurseForge Page](https://www.curseforge.com/minecraft/mc-mods/elite-holograms).
     *   Navigate to the "Files" section.
     *   Download the JAR file that corresponds to your server's Minecraft version and mod loader (Forge or NeoForge).
         *   For Forge 1.19.2, look for a file like `EliteHolograms-1.19.2-1.0.3-Forge.jar`.
