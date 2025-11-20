@@ -21,6 +21,10 @@ Elite Holograms uses a main command `/eh` (or `/eliteholograms`) followed by sub
 | `/eh near [page]`                         | Lists holograms near your current location.          | `.near`           |
 | `/eh copy <source_id> <new_id>`           | Creates a copy of an existing hologram with a new ID.| `.create`         |
 | `/eh reload`                              | Reloads all holograms from the configuration file.   | `.admin`          |
+| `/eh createscoreboard <id> <objective> [count] [interval]` | Creates a leaderboard hologram. | `.create` |
+| `/eh animateline <id> <line> <seconds> <frames>` | Animates a line to cycle through text. | `.edit` |
+| `/eh createitem <id> <item> [text...]`    | Creates a hologram with a floating item. | `.create` |
+| `/eh movevertical <id> <up/down> <amount>`| Moves a hologram vertically. | `.edit` |
 
 **Arguments:**
 

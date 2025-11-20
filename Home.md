@@ -23,4 +23,11 @@ To get started or find specific information, please use the links below or the s
 *   **[[Permissions]]**: In-depth explanation of the permission system and nodes.
 *   **[[Troubleshooting]]**: Solutions to common issues.
 
+## Advanced Features
+
+*   **[[Formatting]]**: Guide to RGB gradients, hex colors, and text formatting.
+*   **[[Animations]]**: How to create animated rotating text lines.
+*   **[[Items]]**: How to create floating item displays.
+*   **[[Scoreboards]]**: Creating holographic leaderboards from scoreboard objectives.
+
 We aim to make Elite Holograms a powerful and easy-to-use tool for server admins. If you have any questions not covered here, or if you encounter any issues, please [report them on our GitHub Issues page](link-to-your-github-issues). 
