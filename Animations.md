@@ -40,3 +40,5 @@ Combine with placeholders for dynamic displays:
 - **Animation not working?** Ensure you have at least 2 frames separated by `|`.
 - **Line number?** Remember line numbers start at 1.
 
+See also: [[Formatting]], [[Placeholders]], and [[Items]].
+

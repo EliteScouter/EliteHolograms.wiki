@@ -7,9 +7,9 @@ This page lists common issues encountered with Elite Holograms and their potenti
 **Issue: Commands are not working / "Unknown command" error.**
 
 *   **Solution 1: Mod Not Loaded Correctly.**
-    *   Ensure the Elite Holograms JAR file is in your server's `mods` folder.
-    *   Verify you have the correct version of the mod for your server's Minecraft version and mod loader (Forge/NeoForge).
-    *   Check your server console/logs for any error messages related to Elite Holograms during startup.
+    *   Ensure the Elite Holograms JAR file is in your `mods` folder (single-player instance, modpack, or server).
+    *   Verify you have the correct build for your Minecraft version and loader (Forge 1.19.2 / 1.20.1, NeoForge 1.21.1 / 26.1.2).
+    *   Check your log for any error messages related to Elite Holograms during startup.
 *   **Solution 2: Incorrect Command Syntax.**
     *   Double-check the command you are typing against the [[Commands]] guide. Pay attention to spacing and argument order.
     *   Use the in-game tab completion to help fill out commands and arguments.
@@ -28,8 +28,8 @@ This page lists common issues encountered with Elite Holograms and their potenti
 *   **Solution 3: Client-Side Rendering Issues.**
     *   Try disconnecting from the server and rejoining.
     *   Rarely, other client-side mods might interfere with rendering. Try testing with a minimal mod setup if the issue persists.
-*   **Solution 4: (NeoForge Specific) Player Visibility.**
-    *   If other players cannot see a hologram that you can, ensure you are on the latest version of Elite Holograms for NeoForge, as this has seen specific improvements for multiplayer visibility.
+*   **Solution 4: (NeoForge) Player Visibility.**
+    *   If other players cannot see a hologram that you can, ensure you are on the latest Elite Holograms build for your edition (NeoForge 1.21.1 or 26.1.2), which include improvements for multiplayer hologram visibility and entity synchronization.
 
 **Issue: Placeholders are not working or showing as raw text (e.g., `%player%`).**
 
@@ -40,6 +40,19 @@ This page lists common issues encountered with Elite Holograms and their potenti
 *   **Solution 3: Player-Specific Placeholders in Server-Only Context.**
     *   Player-specific placeholders like `%player%` will only resolve correctly when a specific player is viewing the hologram. In some contexts (like console output or if a hologram line is somehow processed without a player target), they might show the raw tag or a default value.
 
+**Issue: Holograms are hard to read at night.**
+
+*   **Solution: Add a backlight.**
+    *   Run `/eh backlight <id> on [height]` to place an invisible light column behind the hologram. See [[Backlights]].
+    *   If a light block does not appear in a cell, that cell already contains a solid block; the column skips occupied cells by design and only fills air or water.
+
+**Issue: A scoreboard theme is not applying or is "unknown".**
+
+*   **Solution 1: Theme name not recognized.**
+    *   Theme names must match an entry in `config/eliteholograms/scoreboard_themes.json`. Use tab completion on `/eh settheme <id>` to see valid names.
+*   **Solution 2: Edited the file but nothing changed.**
+    *   Run `/eh reload` to re-read themes from disk without a restart. The board re-renders using its saved theme. See [[Themes]].
+
 **Issue: Server is lagging or crashing.**
 
 *   **Solution 1: Mod Conflict.**
@@ -47,7 +60,7 @@ This page lists common issues encountered with Elite Holograms and their potenti
 *   **Solution 2: Too Many Complex Holograms (Rare).**
     *   Having an extremely large number of holograms with frequently updating placeholders *could* contribute to load, but this is rare for typical usage.
 *   **Solution 3: Report the Issue.**
-    *   If you suspect a bug within Elite Holograms, please gather relevant logs (latest.log, debug.log, crash reports if any) and [report it on our GitHub Issues page](link-to-your-github-issues) with as much detail as possible, including your mod list and steps to reproduce the problem.
+    *   If you suspect a bug within Elite Holograms, please gather relevant logs (latest.log, debug.log, crash reports if any) and [report it on our GitHub Issues page](https://github.com/EliteScouter/EliteHolograms/issues) with as much detail as possible, including your mod list and steps to reproduce the problem.
 
 ## Permissions Issues
 
@@ -75,7 +88,7 @@ If you encounter an issue not listed here, or if the provided solutions do not h
     *   Crash report if the game crashed.
     *   Clear steps to reproduce the issue.
 2.  **Report on GitHub Issues:**
-    *   Go to the [Elite Holograms GitHub Issues Page](link-to-your-github-issues) (replace with your actual link).
+    *   Go to the [Elite Holograms GitHub Issues page](https://github.com/EliteScouter/EliteHolograms/issues).
     *   Create a new issue, providing all the information you gathered.
 
 Thank you for helping improve Elite Holograms! 

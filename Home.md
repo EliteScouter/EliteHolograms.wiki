@@ -1,33 +1,50 @@
-# Welcome to the Elite Holograms Wiki!
+# Welcome to the Elite Holograms Wiki
 
-Elite Holograms is a lightweight yet powerful Minecraft mod that allows server administrators to create, manage, and customize floating text displays (holograms) in the game world. This wiki is your comprehensive guide to understanding and utilizing all of its features.
+Elite Holograms is a lightweight yet powerful Minecraft mod for creating, managing, and customizing floating text displays (holograms) right from in-game commands. Use it for server info, leaderboards, waypoints, shops, live stats, rules, and decorative text.
 
-Inspired by Advanced Holograms, Elite Holograms offers robust functionality and a user-friendly experience for Forge (1.19.2, 1.20.x) and NeoForge (1.21.1) servers.
+It works in **single-player worlds**, **modpacks**, and on **multiplayer servers**. The mod runs server-side, so on a server your players join with a vanilla client and still see everything. No client mod and no external placeholder API are required.
 
-## Key Features Overview
+Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1) and NeoForge (1.21.1, 26.1.2).
 
-*   **Persistent Holograms:** Create holograms that stay loaded across server restarts.
-*   **Easy-to-Use Commands:** Intuitive syntax with comprehensive **tab completion**.
-*   **Advanced Permission System:** Full support for **LuckPerms**, **FTB Ranks**, or OP fallback.
-*   **Comprehensive Placeholder System:** Display dynamic server and player information in real-time.
-*   **Performance Optimized:** Designed for minimal server impact.
-*   **Cross-Platform Support:** Forge 1.19.2, Forge 1.20.x, and NeoForge 1.21.1.
+## Key Features
+
+* **Persistent Holograms:** Create holograms that stay loaded across restarts with safe, synchronous saves on shutdown.
+* **Rich Text Formatting:** MiniMessage gradients, hex colors, and rainbows on every line, plus legacy `&` color codes.
+* **Built-in Placeholders:** Real-time server and player information with no external API.
+* **Scoreboard Leaderboards:** Show the top players from any objective, with named themes for styling.
+* **Item Holograms:** Display a floating item above your text, ideal for shops and showcases.
+* **Animated Lines:** Cycle a line through multiple frames on a timer.
+* **Backlights:** Light up a hologram at night without overwriting the surrounding build.
+* **Advanced Permissions:** LuckPerms and FTB Ranks support, with OP level 2 fallback.
+* **Tab Completion Everywhere:** Brigadier suggestions for IDs, objectives, themes, and parameters.
+* **Performance Optimized:** Runs on its own manager thread with graceful shutdown and minimal overhead.
+
+## Supported Versions
+
+| Edition | Minecraft | Loader | Mod Version |
+| --- | --- | --- | --- |
+| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.1.0` |
+| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.1.0` |
+| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.1.0` |
+| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.1.0` |
+
+All editions aim for feature parity.
 
 ## Navigation
 
-To get started or find specific information, please use the links below or the sidebar navigation:
+* **[[Installation]]**: How to install Elite Holograms in single-player, a modpack, or a server.
+* **[[Commands]]**: Every command and its usage.
+* **[[Placeholders]]**: Full guide to server and player-specific placeholders.
+* **[[Permissions]]**: The permission system and all nodes.
+* **[[Troubleshooting]]**: Solutions to common issues.
 
-*   **[[Installation]]**: How to install Elite Holograms on your server.
-*   **[[Commands]]**: Detailed list of all available commands and their usage.
-*   **[[Placeholders]]**: Full guide to using server and player-specific placeholders.
-*   **[[Permissions]]**: In-depth explanation of the permission system and nodes.
-*   **[[Troubleshooting]]**: Solutions to common issues.
+## Feature Guides
 
-## Advanced Features
+* **[[Formatting]]**: RGB gradients, hex colors, rainbows, and text styling.
+* **[[Animations]]**: Animated, rotating text lines.
+* **[[Items]]**: Floating item displays.
+* **[[Scoreboards]]**: Holographic leaderboards from scoreboard objectives.
+* **[[Themes]]**: Style your scoreboard leaderboards with named themes.
+* **[[Backlights]]**: Light up holograms so they stay readable at night.
 
-*   **[[Formatting]]**: Guide to RGB gradients, hex colors, and text formatting.
-*   **[[Animations]]**: How to create animated rotating text lines.
-*   **[[Items]]**: How to create floating item displays.
-*   **[[Scoreboards]]**: Creating holographic leaderboards from scoreboard objectives.
-
-We aim to make Elite Holograms a powerful and easy-to-use tool for server admins. If you have any questions not covered here, or if you encounter any issues, please [report them on our GitHub Issues page](link-to-your-github-issues). 
+If you have a question not covered here, or you hit a bug, please [open an issue on GitHub](https://github.com/EliteScouter/EliteHolograms/issues).

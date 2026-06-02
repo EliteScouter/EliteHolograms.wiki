@@ -1,6 +1,8 @@
 # Permissions Guide
 
-Elite Holograms features an advanced permission system that allows server administrators to control who can use its commands. It integrates with popular permission management mods and provides a fallback for servers without them.
+Elite Holograms features an advanced permission system that lets server administrators control who can use its commands. It integrates with popular permission management mods and provides a fallback for servers without them.
+
+In single-player or a local modpack world you are the operator, so all commands are available to you by default. The permission nodes below matter most on multiplayer servers where you want non-OP staff to manage holograms.
 
 ## Supported Permission Systems
 
@@ -19,7 +21,7 @@ Here is a list of all available permission nodes:
 
 *   **`eliteholograms.create`**
     *   Allows creating new holograms.
-    *   Covers commands: `/eh create`, `/eh copy`.
+    *   Covers commands: `/eh create`, `/eh createitem`, `/eh createscoreboard`, `/eh settheme`, `/eh copy`.
 
 *   **`eliteholograms.delete`**
     *   Allows deleting existing holograms.
@@ -27,7 +29,11 @@ Here is a list of all available permission nodes:
 
 *   **`eliteholograms.edit`**
     *   Allows modifying existing holograms (their text content and position).
-    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh movehere`.
+    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh animateline`, `/eh movehere`, `/eh movevertical`.
+
+*   **`eliteholograms.backlight`**
+    *   Allows toggling hologram backlights.
+    *   Covers command: `/eh backlight`. See [[Backlights]].
 
 *   **`eliteholograms.list`**
     *   Allows listing all holograms on the server.
@@ -70,6 +76,7 @@ To allow a group named `moderator` to create, edit, and delete holograms:
 /lp group moderator permission set eliteholograms.create true
 /lp group moderator permission set eliteholograms.edit true
 /lp group moderator permission set eliteholograms.delete true
+/lp group moderator permission set eliteholograms.backlight true
 ```
 
 To allow a group named `player` to only list and teleport to holograms:

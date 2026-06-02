@@ -1,66 +1,88 @@
 # Commands Guide
 
-Elite Holograms uses a main command `/eh` (or `/eliteholograms`) followed by subcommands to manage holograms. All commands support tab completion for convenience.
+Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed by a subcommand. Every command supports tab completion for hologram IDs and relevant parameters.
 
-**Permissions Note:** Access to these commands is controlled by the [[Permissions]] system. Users will need the appropriate permission node (e.g., `eliteholograms.create`) or Operator (OP level 2) status if no compatible permission mod (LuckPerms, FTB Ranks) is found.
+**Permissions:** Access is controlled by the [[Permissions]] system. Players need the matching permission node (e.g. `eliteholograms.create`) or Operator (OP level 2) status when no permissions mod (LuckPerms or FTB Ranks) is present.
 
-## Command List
+## Creating and Editing
 
-| Command                                   | Description                                          | Permission Suffix |
-| :---------------------------------------- | :--------------------------------------------------- | :---------------- |
-| `/eh create <id> <text...>`               | Creates a new hologram at your current location.     | `.create`         |
-| `/eh delete <id>`                         | Deletes the specified hologram.                      | `.delete`         |
-| `/eh list [page]`                         | Lists all existing holograms.                        | `.list`           |
-| `/eh addline <id> <text...>`              | Adds a new line of text to the end of a hologram.    | `.edit`           |
-| `/eh setline <id> <line_number> <text...>`| Sets the text for a specific line of a hologram.     | `.edit`           |
-| `/eh insertline <id> <line_number> <text...>`| Inserts a new line at a specific position.          | `.edit`           |
-| `/eh removeline <id> <line_number>`       | Removes a specific line from a hologram.             | `.edit`           |
-| `/eh movehere <id>`                       | Moves an existing hologram to your current location. | `.edit`           |
-| `/eh teleport <id>`                       | Teleports you to the specified hologram.             | `.teleport`       |
-| `/eh info <id>`                           | Displays detailed information about a hologram.      | `.info`           |
-| `/eh near [page]`                         | Lists holograms near your current location.          | `.near`           |
-| `/eh copy <source_id> <new_id>`           | Creates a copy of an existing hologram with a new ID.| `.create`         |
-| `/eh reload`                              | Reloads all holograms from the configuration file.   | `.admin`          |
-| `/eh createscoreboard <id> <objective> [count] [interval]` | Creates a leaderboard hologram. | `.create` |
-| `/eh animateline <id> <line> <seconds> <frames>` | Animates a line to cycle through text. | `.edit` |
-| `/eh createitem <id> <item> [text...]`    | Creates a hologram with a floating item. | `.create` |
-| `/eh movevertical <id> <up/down> <amount>`| Moves a hologram vertically. | `.edit` |
+| Command | Description | Permission Suffix |
+| --- | --- | --- |
+| `/eh create <id> <text...>` | Create a hologram at your location | `.create` |
+| `/eh createitem <id> <item> [text1\|text2\|...]` | Create a hologram with a floating item on top | `.create` |
+| `/eh createscoreboard <id> <objective> [topCount] [interval] [theme]` | Create a leaderboard from a scoreboard objective | `.create` |
+| `/eh copy <source_id> <new_id>` | Copy an existing hologram to a new ID | `.create` |
+| `/eh addline <id> <text...>` | Add a line to the end of a hologram | `.edit` |
+| `/eh setline <id> <line#> <text...>` | Replace the text on a specific line | `.edit` |
+| `/eh insertline <id> <line#> <text...>` | Insert a line at a specific position | `.edit` |
+| `/eh removeline <id> <line#>` | Remove a line | `.edit` |
+| `/eh animateline <id> <line#> <seconds> <frame1\|frame2\|...>` | Animate a line through frames on a timer | `.edit` |
+| `/eh settheme <id> <theme>` | Restyle an existing scoreboard hologram | `.create` |
 
-**Arguments:**
+## Positioning
 
-*   `<id>`: The unique identifier for the hologram (case-insensitive).
-*   `<text...>`: The text content for the hologram line. You can use Minecraft color codes (e.g., `&a`, `&l`) and [[Placeholders]].
-*   `<line_number>`: The number of the line you want to modify (starting from 1 for the first line).
-*   `[page]`: Optional page number for commands that list multiple items (`/eh list`, `/eh near`).
-*   `<source_id>`: The ID of the hologram to copy from.
-*   `<new_id>`: The ID for the newly copied hologram.
+| Command | Description | Permission Suffix |
+| --- | --- | --- |
+| `/eh movehere <id>` | Move a hologram to your current location | `.edit` |
+| `/eh movevertical <id> <up\|down> <amount>` | Nudge a hologram up or down (e.g. `up 1.5`) | `.edit` |
+| `/eh teleport <id>` | Teleport to a hologram | `.teleport` |
+
+## Lighting
+
+| Command | Description | Permission Suffix |
+| --- | --- | --- |
+| `/eh backlight <id> <on\|off\|toggle> [height 1-10]` | Toggle a light column behind a hologram | `.backlight` |
+
+## Browsing and Management
+
+| Command | Description | Permission Suffix |
+| --- | --- | --- |
+| `/eh list [page]` | List all holograms | `.list` |
+| `/eh near [page]` | List holograms near you | `.near` |
+| `/eh info <id>` | Show details about a hologram | `.info` |
+| `/eh delete <id>` | Delete a hologram | `.delete` |
+| `/eh reload` | Reload holograms and themes from storage | `.admin` |
+
+## Arguments
+
+* `<id>`: The unique identifier for a hologram (case-insensitive).
+* `<text...>`: Line text. Supports legacy `&` color codes, MiniMessage tags, and [[Placeholders]]. See [[Formatting]].
+* `<line#>`: The line number to modify, starting at 1.
+* `[page]`: Optional page number for `/eh list` and `/eh near`.
+* `<item>`: A Minecraft or modded item ID, e.g. `diamond_sword` or `minecraft:golden_apple`.
+* `<objective>`: A scoreboard objective name. Tab-completes from objectives registered on the server.
+* `<theme>`: A scoreboard theme name. Tab-completes from themes in `scoreboard_themes.json`. See [[Themes]].
 
 ## Examples
 
-*   Create a simple welcome hologram:
-    ```
-    /eh create server_welcome &bWelcome to Our Server!
-    ```
+Create a welcome hologram:
 
-*   Add a line with a placeholder:
-    ```
-    /eh addline server_welcome &eEnjoy your stay, %player%!
-    ```
+```text
+/eh create server_welcome &bWelcome to Our Server!
+```
 
-*   Set the first line of a hologram named `rules_info`:
-    ```
-    /eh setline rules_info 1 &cServer Rules - Read Carefully!
-    ```
+Add a line with a placeholder:
 
-*   Delete a hologram:
-    ```
-    /eh delete old_event_holo
-    ```
+```text
+/eh addline server_welcome &eEnjoy your stay, %player%!
+```
 
-*   Move a hologram to your feet:
-    ```
-    /eh movehere server_welcome
-    ```
+Replace the first line:
 
-For using dynamic information like player names or server stats, see the [[Placeholders]] guide.
-For controlling who can use these commands, see the [[Permissions]] guide. 
+```text
+/eh setline rules_info 1 &cServer Rules - Read Carefully!
+```
+
+Nudge a hologram up by 1.5 blocks:
+
+```text
+/eh movevertical server_welcome up 1.5
+```
+
+Light up a hologram with a 5-block column:
+
+```text
+/eh backlight server_welcome on 5
+```
+
+For dynamic data, see [[Placeholders]]. For controlling who can use commands, see [[Permissions]].

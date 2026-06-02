@@ -1,48 +1,54 @@
 # Installation Guide
 
-Follow these steps to install Elite Holograms on your Minecraft server:
+Elite Holograms works in single-player worlds, modpacks, and on multiplayer servers. The install steps are the same in every case: drop the JAR in your `mods` folder.
 
 ## Requirements
 
-*   A Minecraft server running one of the supported platforms:
-    *   **Forge** for Minecraft 1.19.2
-    *   **Forge** for Minecraft 1.20.x (e.g., 1.20.1)
-    *   **NeoForge** for Minecraft 1.21.1
-*   Access to the server's file system (to add mod JARs).
-*   (Optional but Recommended) A permissions management mod if you wish to use granular permissions:
-    *   **LuckPerms**
-    *   **FTB Ranks**
+* One of the supported platforms:
+  * **Forge** for Minecraft 1.19.2
+  * **Forge** for Minecraft 1.20.1
+  * **NeoForge** for Minecraft 1.21.1
+  * **NeoForge** for Minecraft 26.1.2
+* Access to the `mods` folder of your instance, modpack, or server.
+* (Optional, servers only) A permissions mod for granular control:
+  * **LuckPerms**
+  * **FTB Ranks**
 
 ## Installation Steps
 
-1.  **Download the Correct Mod Version:**
-    *   Go to the [Elite Holograms CurseForge Page](https://www.curseforge.com/minecraft/mc-mods/elite-holograms).
-    *   Navigate to the "Files" section.
-    *   Download the JAR file that corresponds to your server's Minecraft version and mod loader (Forge or NeoForge).
-        *   For Forge 1.19.2, look for a file like `EliteHolograms-1.19.2-1.0.3-Forge.jar`.
-        *   For Forge 1.20.x, look for a file like `EliteHolograms-1.20.x-1.0.3-Forge.jar`.
-        *   For NeoForge 1.21.1, look for a file like `EliteHolograms-1.21.1-1.0.2-NeoForge.jar`.
-        *(Note: Version numbers might differ for future releases.)*
+1. **Download the correct build.**
+   * Go to the [Elite Holograms CurseForge page](https://www.curseforge.com/minecraft/mc-mods/elite-holograms) and open the Files section.
+   * Pick the JAR that matches your Minecraft version and loader:
+     * Forge 1.19.2: `EliteHolograms-1.19.2-1.1.0.jar`
+     * Forge 1.20.1: `EliteHolograms-1.20.1-1.1.0.jar`
+     * NeoForge 1.21.1: `EliteHolograms-1.21.1-1.1.0.jar`
+     * NeoForge 26.1.2: `EliteHolograms-26.1.2-1.1.0.jar`
+   * Version numbers may differ for future releases.
 
-2.  **Upload to Server:**
-    *   Locate the `mods` folder in your server's main directory. If it doesn't exist, create it.
-    *   Place the downloaded Elite Holograms JAR file into the `mods` folder.
+2. **Add it to your `mods` folder.**
+   * **Single-player / client:** drop the JAR into `.minecraft/mods` (or the `mods` folder of your launcher profile).
+   * **Modpack:** drop the JAR into the pack's `mods` folder, the same way you add any other mod.
+   * **Server:** upload the JAR into the server's `mods` folder.
 
-3.  **(Optional) Install a Permissions Mod:**
-    *   If you plan to use LuckPerms or FTB Ranks for managing hologram command permissions, ensure that mod is also installed in your `mods` folder. Elite Holograms will automatically detect them.
-    *   If you don't install a permissions mod, Elite Holograms will default to requiring Operator (OP) level 2 for all its commands.
+3. **(Servers, optional) Install a permissions mod.**
+   * If you want granular permissions, add LuckPerms or FTB Ranks to the `mods` folder too. Elite Holograms auto-detects them.
+   * With no permissions mod, the commands fall back to requiring Operator (OP level 2).
 
-4.  **Restart Your Server:**
-    *   For the mod to load correctly, a full server restart is required.
+4. **Launch.**
+   * Start the game (single-player/modpack) or restart the server.
 
-5.  **Verify Installation (In-Game):**
-    *   Once the server is back online, if you are an OP (or have the necessary permissions), try typing `/eh list`.
-    *   If the command is recognized (even if it says no holograms exist yet), the mod has likely loaded successfully.
-    *   You can also check your server console/logs for messages from "EliteHolograms" indicating it has initialized.
+5. **Verify.**
+   * Run `/eh list`. If the command is recognized (even with no holograms yet), the mod loaded successfully.
+   * You can also check the log for `EliteHolograms` startup messages.
 
-## Initial Configuration (Permissions)
+## First Steps
 
-*   If you are using LuckPerms or FTB Ranks, you will need to grant the appropriate [[Permissions]] to server groups or individual players. By default, only OPs will be able to use the commands.
-*   Refer to the [[Permissions]] page for a full list of permission nodes and setup examples.
+* Create your first hologram: `/eh create welcome &bWelcome to the server!`
+* See the [[Commands]] page for the full command list.
+* On a server, grant the appropriate [[Permissions]] to your groups so non-OP staff can build holograms.
 
-You are now ready to start creating holograms! Head over to the [[Commands]] page to learn how. 
+## Storage and Config Paths
+
+* Holograms and config live under `config/eliteholograms`.
+* Scoreboard holograms save to `config/eliteholograms/scoreboard_holograms.json`.
+* Scoreboard themes live in `config/eliteholograms/scoreboard_themes.json` (created on first run, never overwritten once it exists).

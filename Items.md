@@ -43,3 +43,5 @@ Item holograms function like regular holograms for text manipulation. You can ad
 - The item is displayed in the head slot of an invisible armor stand.
 - The item stays floating slightly above the text lines.
 
+See also: [[Animations]], [[Formatting]], and [[Placeholders]].
+
