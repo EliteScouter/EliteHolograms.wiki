@@ -8,9 +8,10 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 
 | Command | Description | Permission Suffix |
 | --- | --- | --- |
-| `/eh create <id> <text...>` | Create a hologram at your location | `.create` |
-| `/eh createitem <id> <item> [text1\|text2\|...]` | Create a hologram with a floating item on top | `.create` |
-| `/eh createscoreboard <id> <objective> [topCount] [interval] [theme]` | Create a leaderboard from a scoreboard objective | `.create` |
+| `/eh create [fixed\|facing] <id> <text...>` | Create a hologram at your location | `.create` |
+| `/eh createat [fixed\|facing] <id> <x> <y> <z> [text...]` | Create a hologram at explicit coordinates | `.create` |
+| `/eh createitem [fixed\|facing] <id> <item> [text1\|text2\|...]` | Create a hologram with a floating item on top | `.create` |
+| `/eh createscoreboard [fixed\|facing] <id> <objective> [topCount] [interval] [theme]` | Create a leaderboard from a scoreboard objective | `.create` |
 | `/eh copy <source_id> <new_id>` | Copy an existing hologram to a new ID | `.create` |
 | `/eh addline <id> <text...>` | Add a line to the end of a hologram | `.edit` |
 | `/eh setline <id> <line#> <text...>` | Replace the text on a specific line | `.edit` |
@@ -26,6 +27,8 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 | `/eh movehere <id>` | Move a hologram to your current location | `.edit` |
 | `/eh movevertical <id> <up\|down> <amount>` | Nudge a hologram up or down (e.g. `up 1.5`) | `.edit` |
 | `/eh teleport <id>` | Teleport to a hologram | `.teleport` |
+| `/eh convert <id> fixed\|face` | Switch a hologram between fixed and player-facing | `.edit` |
+| `/eh setrotation <id> <yaw> [pitch]` | Aim a fixed hologram. See [[FixedHolograms]] | `.edit` |
 
 ## Lighting
 
@@ -51,6 +54,10 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 * `[page]`: Optional page number for `/eh list` and `/eh near`.
 * `<item>`: A Minecraft or modded item ID, e.g. `diamond_sword` or `minecraft:golden_apple`.
 * `<objective>`: A scoreboard objective name. Tab-completes from objectives registered on the server.
+* `[fixed\|facing]`: Optional display type for the new hologram. Omit it for the default,
+  player-facing behaviour. See [[FixedHolograms]].
+* `<yaw>` / `[pitch]`: Orientation in degrees for a fixed hologram. Yaw `0` faces south, `90`
+  west, `180` north, `270` east. Pitch runs `-90` (up) to `90` (down).
 * `<theme>`: A scoreboard theme name. Tab-completes from themes in `scoreboard_themes.json`. See [[Themes]].
 
 ## Examples

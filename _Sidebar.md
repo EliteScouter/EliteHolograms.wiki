@@ -15,3 +15,4 @@
 * [[Scoreboards]]
 * [[Themes]]
 * [[Backlights]]
+* [[FixedHolograms]]

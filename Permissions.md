@@ -28,8 +28,8 @@ Here is a list of all available permission nodes:
     *   Covers command: `/eh delete`.
 
 *   **`eliteholograms.edit`**
-    *   Allows modifying existing holograms (their text content and position).
-    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh animateline`, `/eh movehere`, `/eh movevertical`.
+    *   Allows modifying existing holograms (their text content, position, and orientation).
+    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh animateline`, `/eh movehere`, `/eh movevertical`, `/eh convert`, `/eh setrotation`.
 
 *   **`eliteholograms.backlight`**
     *   Allows toggling hologram backlights.

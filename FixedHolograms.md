@@ -1,0 +1,109 @@
+# Fixed Holograms
+
+Holograms come in two display types. **Facing** holograms are the classic behaviour: the text is
+the nameplate of an invisible armor stand, and every client turns it to face the player looking at
+it. **Fixed** holograms are `text_display` entities locked to a yaw and pitch, so the text stays
+where you aimed it and looks the same to everyone, like a sign hung on a wall.
+
+Facing is still the default, and every hologram made before this feature existed stays facing until
+you convert it.
+
+## When to use which
+
+* **Facing** - free-standing holograms people approach from any direction: spawn greetings, warp
+  markers, floating shop labels.
+* **Fixed** - holograms mounted flat against a build: shop walls, portal frames, notice boards,
+  anything where a spinning nameplate looks wrong from the side.
+
+## Creating a fixed hologram
+
+Put `fixed` (or `facing`) immediately after the create subcommand:
+
+```text
+/eh create fixed shop_sign &6Welcome to the Shop!
+/eh createat fixed lobby_rules 100 65 -240 &bServer Rules
+/eh createitem fixed forge_label diamond_pickaxe &7Blacksmith
+/eh createscoreboard fixed top_kills Kills 10 30 ocean
+```
+
+The keyword is optional on every one of them. Leave it out and you get a player-facing hologram
+exactly as before.
+
+A new fixed hologram is automatically turned to face whoever created it, so it is readable the
+moment it appears. Stand where you want players to read it from, look at the spot, and create it.
+
+## Aiming a fixed hologram
+
+```text
+/eh setrotation <id> <yaw> [pitch]
+```
+
+Yaw follows the in-game convention, the same numbers the F3 debug screen shows:
+
+| Yaw | Faces |
+| --- | --- |
+| `0` | South |
+| `90` | West |
+| `180` | North |
+| `270` | East |
+
+Pitch runs from `-90` (tilted to face upward) through `0` (level) to `90` (tilted to face
+downward). Leave it out to keep the hologram level.
+
+```text
+/eh setrotation shop_sign 90
+/eh setrotation shop_sign 90 -15
+```
+
+The rotation is saved even on a player-facing hologram, so you can set it first and it takes
+effect the moment you convert. `/eh setrotation` tells you when that has happened.
+
+## Converting existing holograms
+
+```text
+/eh convert <id> fixed
+/eh convert <id> face
+```
+
+Converting rebuilds the hologram's line entities but keeps everything else: text, animated lines,
+the floating item on an item hologram, the backlight, and the position. Anyone currently looking at
+the hologram sees it swap over immediately.
+
+Converting to fixed aims the hologram at whoever ran the command, unless you already set a rotation
+with `/eh setrotation` - a deliberate rotation is never overwritten.
+
+## Checking a hologram
+
+`/eh info <id>` reports the display type, and the rotation when the hologram is fixed:
+
+```text
+┌─Elite Holograms ──────┐
+│ ID: shop_sign
+│ Location: 128.50, 71.00, -412.50
+│ Lines: 3
+│ Display: fixed
+│ Rotation: yaw 90.0, pitch 0.0
+└─────────────────┘
+```
+
+## Permissions
+
+`/eh convert` and `/eh setrotation` both use `eliteholograms.edit`. The `fixed`/`facing` keyword on
+the create commands needs no extra permission beyond `eliteholograms.create`. See [[Permissions]].
+
+## Version support
+
+Fixed holograms are available on **NeoForge 1.21.1**, **NeoForge 26.1** and **Forge 1.20.1**.
+
+They are **not available on Forge 1.19.2**. The feature is built on `text_display` entities, which
+Minecraft did not add until 1.19.4, so there is no way to provide it on 1.19.2. That edition
+supports player-facing holograms only, and its `/eh create` syntax is unchanged.
+
+## Notes and limitations
+
+* On an **item hologram**, only the text lines honour the display type. The floating item is
+  rendered from an armor stand's head slot, so it looks the same either way.
+* A fixed hologram is a different entity type from a facing one, so converting reassigns the
+  underlying network entities. This is invisible in normal play but means a converted hologram
+  briefly despawns and respawns for anyone watching.
+* Fixed holograms do not wrap long lines, matching how nameplates behave.

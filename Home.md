@@ -15,6 +15,7 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1) a
 * **Item Holograms:** Display a floating item above your text, ideal for shops and showcases.
 * **Animated Lines:** Cycle a line through multiple frames on a timer.
 * **Backlights:** Light up a hologram at night without overwriting the surrounding build.
+* **Fixed Holograms:** Anchor a hologram to a rotation so it reads like a wall sign instead of turning to follow each player.
 * **Advanced Permissions:** LuckPerms and FTB Ranks support, with OP level 2 fallback.
 * **Tab Completion Everywhere:** Brigadier suggestions for IDs, objectives, themes, and parameters.
 * **Performance Optimized:** Runs on its own manager thread with graceful shutdown and minimal overhead.
@@ -23,12 +24,13 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1) a
 
 | Edition | Minecraft | Loader | Mod Version |
 | --- | --- | --- | --- |
-| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.1.0` |
-| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.1.0` |
-| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.1.0` |
-| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.1.0` |
+| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.2.0` |
+| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.2.0` |
+| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.2.0` |
+| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.2.0` |
 
-All editions aim for feature parity.
+All editions aim for feature parity, with one exception: [[FixedHolograms]] require `text_display`
+entities, which Minecraft added in 1.19.4, so they are unavailable on the Forge 1.19.2 edition.
 
 ## Navigation
 
@@ -46,5 +48,6 @@ All editions aim for feature parity.
 * **[[Scoreboards]]**: Holographic leaderboards from scoreboard objectives.
 * **[[Themes]]**: Style your scoreboard leaderboards with named themes.
 * **[[Backlights]]**: Light up holograms so they stay readable at night.
+* **[[FixedHolograms]]**: Anchor a hologram to a rotation instead of facing the viewer.
 
 If you have a question not covered here, or you hit a bug, please [open an issue on GitHub](https://github.com/EliteScouter/EliteHolograms/issues).
