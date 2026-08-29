@@ -93,11 +93,28 @@ the create commands needs no extra permission beyond `eliteholograms.create`. Se
 
 ## Version support
 
-Fixed holograms are available on **NeoForge 1.21.1**, **NeoForge 26.1** and **Forge 1.20.1**.
+Fixed holograms are available on **NeoForge 1.21.1**, **NeoForge 26.1**, **Forge 1.20.1** and
+**Fabric 1.20.1**.
 
 They are **not available on Forge 1.19.2**. The feature is built on `text_display` entities, which
-Minecraft did not add until 1.19.4, so there is no way to provide it on 1.19.2. That edition
-supports player-facing holograms only, and its `/eh create` syntax is unchanged.
+Minecraft did not add until 1.19.4, so there is no way to provide it on 1.19.2. Armor stand
+nameplates are billboarded by the client and cannot be pinned to a yaw or pitch, so there is no
+approximation either. That edition supports player-facing holograms only.
+
+The commands still exist on 1.19.2 so the command set is identical across every edition:
+
+| Command on Forge 1.19.2 | Behaviour |
+| ----------------------- | --------- |
+| `/eh setrotation <id> <yaw> [pitch]` | Validates the hologram and the angles, then explains that fixed holograms need 1.19.4+ |
+| `/eh convert <id> fixed` | Explains the version requirement; the hologram is left untouched |
+| `/eh convert <id> face` | Succeeds as a no-op, since every 1.19.2 hologram is already player-facing |
+| `/eh create fixed <id> <text>` | Refuses and explains; nothing is created |
+| `/eh create facing <id> <text>` | Creates a normal player-facing hologram, same as omitting the keyword |
+
+Asking for `fixed` never quietly falls back to a player-facing hologram, so a command copied from a
+1.20.1 or NeoForge server tells you why it did not work instead of producing something that looks
+wrong. The `fixed` and `facing` keywords are also recognised as keywords rather than being absorbed
+into the hologram text.
 
 ## Notes and limitations
 
