@@ -4,7 +4,7 @@ Elite Holograms is a lightweight yet powerful Minecraft mod for creating, managi
 
 It works in **single-player worlds**, **modpacks**, and on **multiplayer servers**. The mod runs server-side, so on a server your players join with a vanilla client and still see everything. No client mod and no external placeholder API are required.
 
-Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), NeoForge (1.21.1, 26.1.2) and Fabric (1.20.1).
+Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), NeoForge (1.21.1, 26.1.2, 26.2) and Fabric (1.20.1).
 
 ## Key Features
 
@@ -24,11 +24,12 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 
 | Edition | Minecraft | Loader | Mod Version |
 | --- | --- | --- | --- |
-| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.2.0` |
-| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.2.0` |
-| Fabric 1.20.1 | 1.20.1 | Fabric | `1.20.1-1.2.0` |
-| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.2.0` |
-| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.2.0` |
+| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.2.1` |
+| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.2.1` |
+| Fabric 1.20.1 | 1.20.1 | Fabric | `1.20.1-1.2.1` |
+| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.2.1` |
+| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.2.1` |
+| NeoForge 26.2 | 26.2 | NeoForge | `26.2-1.2.1` |
 
 All editions aim for feature parity, with one exception: [[FixedHolograms]] require `text_display`
 entities, which Minecraft added in 1.19.4, so they are unavailable on the Forge 1.19.2 edition.

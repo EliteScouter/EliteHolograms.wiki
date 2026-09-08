@@ -29,6 +29,7 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 | `/eh teleport <id>` | Teleport to a hologram | `.teleport` |
 | `/eh convert <id> fixed\|face` | Switch a hologram between fixed and player-facing | `.edit` |
 | `/eh setrotation <id> <yaw> [pitch]` | Aim a fixed hologram. See [[FixedHolograms]] | `.edit` |
+| `/eh background <id> <colour\|opacity\|none\|reset>` | Restyle the panel behind a fixed hologram's text | `.edit` |
 
 ## Lighting
 

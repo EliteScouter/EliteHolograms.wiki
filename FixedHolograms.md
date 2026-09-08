@@ -72,6 +72,46 @@ the hologram sees it swap over immediately.
 Converting to fixed aims the hologram at whoever ran the command, unless you already set a rotation
 with `/eh setrotation` - a deliberate rotation is never overwritten.
 
+## The background panel
+
+A fixed hologram draws its text on a panel. Vanilla makes that panel 25% opaque black, which is
+the dark box you see behind the text. Unlike a player-facing hologram, that panel is
+server-controlled, so you can restyle or remove it:
+
+```text
+/eh background <id> colour <name or #RRGGBB>
+/eh background <id> opacity <0-100>
+/eh background <id> none
+/eh background <id> reset
+```
+
+* `colour` takes any of the sixteen Minecraft colour names (`red`, `dark_blue`, `light_purple`, …)
+  or a hex value such as `#1E90FF`. Both tab-complete.
+* `opacity` is how solid the panel is: `100` is fully solid, `0` is invisible. This is the same
+  scale Minecraft's own **Chat Background Opacity** setting uses, and vanilla's default here is
+  `25`.
+* `none` hides the panel completely, leaving just floating text. Same as `opacity 0`.
+* `reset` restores vanilla's 25% black.
+
+Most people who dislike the dark box want it gone entirely:
+
+```text
+/eh background shop_sign none
+```
+
+Or a tinted panel to match a build:
+
+```text
+/eh background shop_sign colour #1E90FF
+/eh background shop_sign opacity 60
+```
+
+> **Player-facing holograms:** this setting is stored but has no visible effect on them. Their text
+> is an armor stand nameplate, and the client draws that background itself using the viewer's own
+> **Chat Background Opacity** video setting. No server-side mod can change it - that is exactly why
+> the setting only works once a hologram is `fixed`. Convert it first with
+> `/eh convert <id> fixed`.
+
 ## Checking a hologram
 
 `/eh info <id>` reports the display type, and the rotation when the hologram is fixed:
