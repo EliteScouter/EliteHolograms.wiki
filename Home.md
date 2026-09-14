@@ -16,6 +16,7 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 * **Animated Lines:** Cycle a line through multiple frames on a timer.
 * **Backlights:** Light up a hologram at night without overwriting the surrounding build.
 * **Fixed Holograms:** Anchor a hologram to a rotation so it reads like a wall sign instead of turning to follow each player.
+* **Clickable Holograms:** Run a command when a player clicks a hologram - warps, shops, quest turn-ins.
 * **Advanced Permissions:** LuckPerms and FTB Ranks support, with OP level 2 fallback.
 * **Tab Completion Everywhere:** Brigadier suggestions for IDs, objectives, themes, and parameters.
 * **Performance Optimized:** Runs on its own manager thread with graceful shutdown and minimal overhead.
@@ -24,12 +25,12 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 
 | Edition | Minecraft | Loader | Mod Version |
 | --- | --- | --- | --- |
-| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.2.1` |
-| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.2.1` |
-| Fabric 1.20.1 | 1.20.1 | Fabric | `1.20.1-1.2.1` |
-| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.2.1` |
-| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.2.1` |
-| NeoForge 26.2 | 26.2 | NeoForge | `26.2-1.2.1` |
+| Forge 1.19.2 | 1.19.2 | Forge | `1.19.2-1.3.0` |
+| Forge 1.20.1 | 1.20.1 | Forge | `1.20.1-1.3.0` |
+| Fabric 1.20.1 | 1.20.1 | Fabric | `1.20.1-1.3.0` |
+| NeoForge 1.21.1 | 1.21.1 | NeoForge | `1.21.1-1.3.0` |
+| NeoForge 26.1 | 26.1.2 | NeoForge | `26.1.2-1.3.0` |
+| NeoForge 26.2 | 26.2 | NeoForge | `26.2-1.3.0` |
 
 All editions aim for feature parity, with one exception: [[FixedHolograms]] require `text_display`
 entities, which Minecraft added in 1.19.4, so they are unavailable on the Forge 1.19.2 edition.

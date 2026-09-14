@@ -112,6 +112,82 @@ Or a tinted panel to match a build:
 > the setting only works once a hologram is `fixed`. Convert it first with
 > `/eh convert <id> fixed`.
 
+## Size, lighting and how it turns
+
+Three more settings live under one command:
+
+```text
+/eh display <id> scale <0.1-10>
+/eh display <id> brightness <0-15|auto>
+/eh display <id> billboard <fixed|vertical|horizontal|center>
+/eh display <id> reset
+```
+
+### Scale
+
+Resizes the text. Line spacing grows with it, so a scaled hologram never overlaps its own lines,
+and the top line stays anchored where you put the hologram.
+
+```text
+/eh display spawn_title scale 3
+```
+
+### Brightness
+
+`brightness 15` draws the text at full light no matter how dark it is around it - and unlike
+[[Backlights]], it places nothing in the world at all. If all you want is a hologram that stays
+readable at night, this is the cheaper option:
+
+```text
+/eh display spawn_title brightness 15
+```
+
+Use a backlight instead when you want the *area* lit, not just the text. `brightness auto`
+restores normal world lighting.
+
+### Billboard
+
+How the hologram turns towards the player:
+
+| Mode | Behaviour |
+| --- | --- |
+| `fixed` | Locked to its yaw and pitch. The default. |
+| `vertical` | Turns to follow the player horizontally, but never tilts. |
+| `horizontal` | Lies flat and turns in that plane. |
+| `center` | Always faces the player, like a nameplate. |
+
+**`vertical` is the one most people actually want** for signage. It reads correctly from any
+direction, but never ends up lying on its back when a player flies above it - which is the
+usual complaint about `fixed`. And unlike a player-facing hologram, it still gets the
+background, scale and brightness controls.
+
+## Clickable holograms
+
+A hologram can run a command when a player right-clicks it:
+
+```text
+/eh click <id> set <command...>
+/eh click <id> console <command...>
+/eh click <id> none
+```
+
+* `set` runs the command **as the clicking player**, with their own permissions.
+* `console` runs it **elevated** - use this for a warp or a kit the player cannot normally run.
+* `%player%` is replaced with the clicking player's name.
+
+```text
+/eh click warp_sign console tp %player% 100 64 -200
+/eh click shop_sign set trigger openshop
+```
+
+> **`console` needs the `eliteholograms.admin` permission**, not `eliteholograms.edit`. Running a
+> click command elevated would otherwise let anyone who can edit a hologram give themselves
+> operator commands through a sign.
+
+Clicking is backed by an invisible `minecraft:interaction` entity placed over the text, so it
+needs no client mod. The hitbox is created when the hologram spawns and removed when it
+despawns, so a hologram has to be spawned for clicking to work.
+
 ## Checking a hologram
 
 `/eh info <id>` reports the display type, and the rotation when the hologram is fixed:
