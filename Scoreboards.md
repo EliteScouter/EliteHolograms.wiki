@@ -45,9 +45,19 @@ The board re-renders immediately. See [[Themes]] for the full list of built-in t
 * The board refreshes automatically on its `interval`.
 * Display updates do not spam the disk; the scoreboard config is saved separately and only written when something meaningful changes.
 * Backlights work on scoreboard holograms and persist across reload and restart. See [[Backlights]].
+* A board is a hologram like any other, so it also takes the appearance and interaction
+  settings: [[FixedHolograms]] for `fixed` mode, background, scale, brightness and billboard,
+  and [[Clickable]] for `/eh click`. All of them persist across restarts.
+* A tall fixed board is a good case for `/eh display <id> brightness 15`, which keeps every row
+  readable at night without a light column behind it.
 
 ## Storage
 
 * File: `config/eliteholograms/scoreboard_holograms.json`.
-* Each entry stores the id, world, position, range, objective, top count, update interval, theme, and backlight state.
+* Each entry stores the id, world, position, range, objective, top count, update interval, theme,
+  and backlight state, plus the display type, rotation, background colour and opacity, scale,
+  brightness, billboard, and click command.
+* Boards are stored **here rather than in `holograms.json`**, which is worth knowing if you are
+  editing config by hand or moving a setup between servers - copying only `holograms.json`
+  leaves your leaderboards behind.
 * `/eh reload` re-reads this file and the theme file from disk without a server restart.

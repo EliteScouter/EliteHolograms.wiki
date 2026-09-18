@@ -6,9 +6,13 @@ This page lists common issues encountered with Elite Holograms and their potenti
 
 **Issue: Commands are not working / "Unknown command" error.**
 
+*   **Solution 0: (Fabric) Fabric API is missing.**
+    *   The Fabric edition will not load without [Fabric API](https://modrinth.com/mod/fabric-api).
+        If it is absent the mod never starts, so every `/eh` command reads as unknown. The Forge
+        and NeoForge editions need nothing extra.
 *   **Solution 1: Mod Not Loaded Correctly.**
     *   Ensure the Elite Holograms JAR file is in your `mods` folder (single-player instance, modpack, or server).
-    *   Verify you have the correct build for your Minecraft version and loader (Forge 1.19.2 / 1.20.1, NeoForge 1.21.1 / 26.1.2).
+    *   Verify you have the correct build for your Minecraft version and loader (Forge 1.19.2 / 1.20.1, Fabric 1.20.1, NeoForge 1.21.1 / 26.1.2 / 26.2).
     *   Check your log for any error messages related to Elite Holograms during startup.
 *   **Solution 2: Incorrect Command Syntax.**
     *   Double-check the command you are typing against the [[Commands]] guide. Pay attention to spacing and argument order.
@@ -29,7 +33,7 @@ This page lists common issues encountered with Elite Holograms and their potenti
     *   Try disconnecting from the server and rejoining.
     *   Rarely, other client-side mods might interfere with rendering. Try testing with a minimal mod setup if the issue persists.
 *   **Solution 4: (NeoForge) Player Visibility.**
-    *   If other players cannot see a hologram that you can, ensure you are on the latest Elite Holograms build for your edition (NeoForge 1.21.1 or 26.1.2), which include improvements for multiplayer hologram visibility and entity synchronization.
+    *   If other players cannot see a hologram that you can, ensure you are on the latest Elite Holograms build for your edition, which includes improvements for multiplayer hologram visibility and entity synchronization.
 
 **Issue: Placeholders are not working or showing as raw text (e.g., `%player%`).**
 
@@ -45,6 +49,35 @@ This page lists common issues encountered with Elite Holograms and their potenti
 *   **Solution: Add a backlight.**
     *   Run `/eh backlight <id> on [height]` to place an invisible light column behind the hologram. See [[Backlights]].
     *   If a light block does not appear in a cell, that cell already contains a solid block; the column skips occupied cells by design and only fills air or water.
+
+**Issue: Clicking a hologram does nothing.**
+
+*   **Solution 1: The edition does not support it.**
+    *   Clickable holograms need `minecraft:interaction`, added in Minecraft 1.19.4. **Forge
+        1.19.2 has no `/eh click` command at all.** Every other edition supports it. See [[Clickable]].
+*   **Solution 2: No click command is set.**
+    *   Run `/eh info <id>` to check. If you set one before updating to 1.3.0 on a *scoreboard*
+        hologram, set it again - older `scoreboard_holograms.json` files have no field to restore
+        it from.
+*   **Solution 3: You are out of range.**
+    *   The hitbox only exists while the hologram is spawned for you. Walk closer and try again.
+*   **Solution 4: The command itself is failing.**
+    *   Test it from the console. Remember it is written **without a leading slash**, and that
+        `set` runs it as the clicking player - so if the player lacks permission for it, nothing
+        happens. Use `console` for commands players cannot run themselves, which needs
+        `eliteholograms.admin` to set up.
+*   **Solution 5: Your arm swings but nothing runs.**
+    *   That was a bug in builds before 1.3.0, where a stale hitbox saved into the chunk
+        outlived its hologram. Update to 1.3.0 - the leftover is cleaned up the next time it is
+        clicked.
+
+**Issue: `/eh display` or `/eh background` seems to do nothing.**
+
+*   **Solution: The hologram is player-facing.**
+    *   Scale, brightness, billboard and background apply to **fixed** holograms only. A
+        player-facing hologram's text is an armor stand nameplate, which the client sizes, turns
+        and lights itself. Convert it with `/eh convert <id> fixed` and the settings you already
+        set take effect immediately. See [[FixedHolograms]].
 
 **Issue: A scoreboard theme is not applying or is "unknown".**
 

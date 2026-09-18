@@ -27,11 +27,27 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 | `/eh movehere <id>` | Move a hologram to your current location | `.edit` |
 | `/eh movevertical <id> <up\|down> <amount>` | Nudge a hologram up or down (e.g. `up 1.5`) | `.edit` |
 | `/eh teleport <id>` | Teleport to a hologram | `.teleport` |
-| `/eh convert <id> fixed\|face` | Switch a hologram between fixed and player-facing | `.edit` |
 | `/eh setrotation <id> <yaw> [pitch]` | Aim a fixed hologram. See [[FixedHolograms]] | `.edit` |
-| `/eh background <id> <colour\|opacity\|none\|reset>` | Restyle the panel behind a fixed hologram's text | `.edit` |
-| `/eh display <id> <scale\|brightness\|billboard\|reset>` | Resize, light, or change how a fixed hologram turns. See [[FixedHolograms]] | `.edit` |
-| `/eh click <id> <set\|console <command>\|none>` | Run a command when a player clicks the hologram | `.edit` |
+
+## Appearance and Interaction
+
+| Command | Description | Permission Suffix |
+| --- | --- | --- |
+| `/eh convert <id> fixed\|face` | Switch a hologram between fixed and player-facing | `.edit` |
+| `/eh background <id> colour <name\|#RRGGBB>` | Recolour the panel behind a fixed hologram's text | `.edit` |
+| `/eh background <id> opacity <0-100>` | Set how solid that panel is | `.edit` |
+| `/eh background <id> none` | Remove the panel entirely | `.edit` |
+| `/eh background <id> reset` | Restore the vanilla panel | `.edit` |
+| `/eh display <id> scale <0.1-10>` | Resize a fixed hologram's text | `.edit` |
+| `/eh display <id> brightness <0-15\|auto>` | Light the text without placing blocks | `.edit` |
+| `/eh display <id> billboard <fixed\|vertical\|horizontal\|center>` | Control how it turns towards the viewer | `.edit` |
+| `/eh display <id> reset` | Restore scale, brightness and billboard | `.edit` |
+| `/eh click <id> set <command...>` | Run a command as the clicking player | `.edit` |
+| `/eh click <id> console <command...>` | Run a command elevated. See [[Clickable]] | **`.admin`** |
+| `/eh click <id> none` | Stop the hologram being clickable | `.edit` |
+
+`background` and `display` affect **fixed holograms only** - see [[FixedHolograms]]. `click`
+works on both display types - see [[Clickable]].
 
 ## Lighting
 
@@ -62,6 +78,11 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 * `<yaw>` / `[pitch]`: Orientation in degrees for a fixed hologram. Yaw `0` faces south, `90`
   west, `180` north, `270` east. Pitch runs `-90` (up) to `90` (down).
 * `<theme>`: A scoreboard theme name. Tab-completes from themes in `scoreboard_themes.json`. See [[Themes]].
+* `<command...>`: For `/eh click`, the command to run, written **without a leading slash**.
+  `%player%` is replaced with the clicking player's name.
+* `<colour>`: A colour name (tab-completes) or a `#RRGGBB` hex value, e.g. `#1E90FF`.
+* `<scale>`: A multiplier from `0.1` to `10`. Line spacing grows with it.
+* `<brightness>`: `0`-`15`, or `auto` to go back to world lighting.
 
 ## Examples
 
@@ -93,6 +114,18 @@ Light up a hologram with a 5-block column:
 
 ```text
 /eh backlight server_welcome on 5
+```
+
+Make a fixed hologram readable at night without placing any blocks:
+
+```text
+/eh display shop_sign brightness 15
+```
+
+Make a hologram warp whoever clicks it:
+
+```text
+/eh click warp_sign console tp %player% 100 64 -200
 ```
 
 For dynamic data, see [[Placeholders]]. For controlling who can use commands, see [[Permissions]].

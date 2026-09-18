@@ -16,7 +16,7 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 * **Animated Lines:** Cycle a line through multiple frames on a timer.
 * **Backlights:** Light up a hologram at night without overwriting the surrounding build.
 * **Fixed Holograms:** Anchor a hologram to a rotation so it reads like a wall sign instead of turning to follow each player.
-* **Clickable Holograms:** Run a command when a player clicks a hologram - warps, shops, quest turn-ins.
+* **Clickable Holograms:** Run a command when a player clicks a hologram - warps, shops, quest turn-ins. Works on both display types.
 * **Advanced Permissions:** LuckPerms and FTB Ranks support, with OP level 2 fallback.
 * **Tab Completion Everywhere:** Brigadier suggestions for IDs, objectives, themes, and parameters.
 * **Performance Optimized:** Runs on its own manager thread with graceful shutdown and minimal overhead.
@@ -52,5 +52,6 @@ entities, which Minecraft added in 1.19.4, so they are unavailable on the Forge 
 * **[[Themes]]**: Style your scoreboard leaderboards with named themes.
 * **[[Backlights]]**: Light up holograms so they stay readable at night.
 * **[[FixedHolograms]]**: Anchor a hologram to a rotation instead of facing the viewer.
+* **[[Clickable]]**: Make a hologram run a command when a player clicks it.
 
 If you have a question not covered here, or you hit a bug, please [open an issue on GitHub](https://github.com/EliteScouter/EliteHolograms/issues).

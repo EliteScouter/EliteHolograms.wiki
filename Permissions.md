@@ -21,15 +21,15 @@ Here is a list of all available permission nodes:
 
 *   **`eliteholograms.create`**
     *   Allows creating new holograms.
-    *   Covers commands: `/eh create`, `/eh createitem`, `/eh createscoreboard`, `/eh settheme`, `/eh copy`.
+    *   Covers commands: `/eh create`, `/eh createat`, `/eh createitem`, `/eh createscoreboard`, `/eh settheme`, `/eh copy`.
 
 *   **`eliteholograms.delete`**
     *   Allows deleting existing holograms.
     *   Covers command: `/eh delete`.
 
 *   **`eliteholograms.edit`**
-    *   Allows modifying existing holograms (their text content, position, and orientation).
-    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh animateline`, `/eh movehere`, `/eh movevertical`, `/eh convert`, `/eh setrotation`.
+    *   Allows modifying existing holograms - their text, position, orientation and appearance.
+    *   Covers commands: `/eh addline`, `/eh setline`, `/eh insertline`, `/eh removeline`, `/eh animateline`, `/eh movehere`, `/eh moveto`, `/eh movevertical`, `/eh convert`, `/eh setrotation`, `/eh background`, `/eh display`, `/eh click set`, `/eh click none`.
 
 *   **`eliteholograms.backlight`**
     *   Allows toggling hologram backlights.
@@ -38,6 +38,9 @@ Here is a list of all available permission nodes:
 *   **`eliteholograms.list`**
     *   Allows listing all holograms on the server.
     *   Covers command: `/eh list`.
+    *   **Also gates the base `/eh` command itself**, so every player who uses Elite Holograms
+        at all needs this node in addition to whichever node their subcommand uses. Granting
+        `eliteholograms.create` on its own does nothing.
 
 *   **`eliteholograms.info`**
     *   Allows viewing detailed information about a specific hologram.
@@ -53,8 +56,14 @@ Here is a list of all available permission nodes:
 
 *   **`eliteholograms.admin`**
     *   Grants access to administrative commands for the mod.
-    *   Covers command: `/eh reload`.
+    *   Covers commands: `/eh reload`, and `/eh click <id> console <command>`. See [[Clickable]].
     *   *Note: It is generally recommended to give this node only to trusted server administrators.*
+
+> **Why `console` clicks are gated separately.** `/eh click <id> console <command>` runs its
+> command with server permissions. If it used `eliteholograms.edit` like the rest of the command,
+> anyone trusted to write hologram text could attach `op <themselves>` to a hologram and click it.
+> `/eh click <id> set` runs as the clicking player with only that player's own permissions, and
+> stays on the edit node.
 
 *   **`eliteholograms.*`** (Wildcard)
     *   Grants all Elite Holograms permissions. Use with caution, typically only for admin roles.

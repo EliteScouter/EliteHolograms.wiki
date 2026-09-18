@@ -163,30 +163,16 @@ background, scale and brightness controls.
 
 ## Clickable holograms
 
-A hologram can run a command when a player right-clicks it:
-
-```text
-/eh click <id> set <command...>
-/eh click <id> console <command...>
-/eh click <id> none
-```
-
-* `set` runs the command **as the clicking player**, with their own permissions.
-* `console` runs it **elevated** - use this for a warp or a kit the player cannot normally run.
-* `%player%` is replaced with the clicking player's name.
+A hologram can run a command when a player right-clicks it - warps, shop buttons, quest
+turn-ins. Unlike everything else on this page, clicking is **not** limited to fixed holograms;
+it works on player-facing ones too.
 
 ```text
 /eh click warp_sign console tp %player% 100 64 -200
-/eh click shop_sign set trigger openshop
 ```
 
-> **`console` needs the `eliteholograms.admin` permission**, not `eliteholograms.edit`. Running a
-> click command elevated would otherwise let anyone who can edit a hologram give themselves
-> operator commands through a sign.
-
-Clicking is backed by an invisible `minecraft:interaction` entity placed over the text, so it
-needs no client mod. The hitbox is created when the hologram spawns and removed when it
-despawns, so a hologram has to be spawned for clicking to work.
+See **[[Clickable]]** for the full guide, including the difference between `set` and `console`
+and why `console` needs the admin permission.
 
 ## Checking a hologram
 
