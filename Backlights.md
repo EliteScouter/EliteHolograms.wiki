@@ -8,9 +8,9 @@ Backlights light up a hologram so it stays readable at night or in dark areas. T
 /eh backlight <id> <on|off|toggle> [height 1-10]
 ```
 
-* `on` - enable the backlight.
-* `off` - disable it.
-* `toggle` - flip the current state.
+* `on`: enable the backlight.
+* `off`: disable it.
+* `toggle`: flip the current state.
 * `height` (optional): the column height in blocks, `1`-`10`. Defaults to `3`. Only used when enabling.
 
 The `<id>` argument tab-completes from existing holograms.
@@ -49,7 +49,7 @@ not interact with builds at all, and it costs nothing in the world save.
 
 Backlights are still the right tool when:
 
-* the hologram is **player-facing** - its text is an armor stand nameplate, which the client
+* the hologram is **player-facing**: its text is an armor stand nameplate, which the client
   lights itself, so `brightness` has no effect on it;
 * you are on **Forge 1.19.2**, which has no text displays and therefore no `/eh display`;
 * you want the surrounding area lit, not just the text.

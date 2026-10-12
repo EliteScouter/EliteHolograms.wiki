@@ -10,9 +10,9 @@ you convert it.
 
 ## When to use which
 
-* **Facing** - free-standing holograms people approach from any direction: spawn greetings, warp
+* **Facing:** free-standing holograms people approach from any direction: spawn greetings, warp
   markers, floating shop labels.
-* **Fixed** - holograms mounted flat against a build: shop walls, portal frames, notice boards,
+* **Fixed:** holograms mounted flat against a build: shop walls, portal frames, notice boards,
   anything where a spinning nameplate looks wrong from the side.
 
 ## Creating a fixed hologram
@@ -70,7 +70,7 @@ the floating item on an item hologram, the backlight, and the position. Anyone c
 the hologram sees it swap over immediately.
 
 Converting to fixed aims the hologram at whoever ran the command, unless you already set a rotation
-with `/eh setrotation` - a deliberate rotation is never overwritten.
+with `/eh setrotation`, since a deliberate rotation is never overwritten.
 
 ## The background panel
 
@@ -108,7 +108,7 @@ Or a tinted panel to match a build:
 
 > **Player-facing holograms:** this setting is stored but has no visible effect on them. Their text
 > is an armor stand nameplate, and the client draws that background itself using the viewer's own
-> **Chat Background Opacity** video setting. No server-side mod can change it - that is exactly why
+> **Chat Background Opacity** video setting. No server-side mod can change it, which is exactly why
 > the setting only works once a hologram is `fixed`. Convert it first with
 > `/eh convert <id> fixed`.
 
@@ -134,7 +134,7 @@ and the top line stays anchored where you put the hologram.
 
 ### Brightness
 
-`brightness 15` draws the text at full light no matter how dark it is around it - and unlike
+`brightness 15` draws the text at full light no matter how dark it is around it, and unlike
 [[Backlights]], it places nothing in the world at all. If all you want is a hologram that stays
 readable at night, this is the cheaper option:
 
@@ -157,13 +157,13 @@ How the hologram turns towards the player:
 | `center` | Always faces the player, like a nameplate. |
 
 **`vertical` is the one most people actually want** for signage. It reads correctly from any
-direction, but never ends up lying on its back when a player flies above it - which is the
+direction, but never ends up lying on its back when a player flies above it, which is the
 usual complaint about `fixed`. And unlike a player-facing hologram, it still gets the
 background, scale and brightness controls.
 
 ## Clickable holograms
 
-A hologram can run a command when a player right-clicks it - warps, shop buttons, quest
+A hologram can run a command when a player right-clicks it, for warps, shop buttons or quest
 turn-ins. Unlike everything else on this page, clicking is **not** limited to fixed holograms;
 it works on player-facing ones too.
 

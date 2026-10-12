@@ -53,11 +53,13 @@ The board re-renders immediately. See [[Themes]] for the full list of built-in t
 
 ## Storage
 
-* File: `config/eliteholograms/scoreboard_holograms.json`.
+* File: `scoreboard_holograms.json`, in the Elite Holograms config folder (see [Installation](Installation#storage-and-config-paths)).
 * Each entry stores the id, world, position, range, objective, top count, update interval, theme,
   and backlight state, plus the display type, rotation, background colour and opacity, scale,
   brightness, billboard, and click command.
 * Boards are stored **here rather than in `holograms.json`**, which is worth knowing if you are
-  editing config by hand or moving a setup between servers - copying only `holograms.json`
+  editing config by hand or moving a setup between servers, because copying only `holograms.json`
   leaves your leaderboards behind.
-* `/eh reload` re-reads this file and the theme file from disk without a server restart.
+* `/eh reload` re-reads this file and the theme file from disk without a server restart, including any
+  edits you made to them by hand.
+* Deleting a board removes it from this file straight away, including the last one.

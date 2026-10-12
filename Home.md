@@ -8,7 +8,7 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 
 ## Key Features
 
-* **Persistent Holograms:** Create holograms that stay loaded across restarts with safe, synchronous saves on shutdown.
+* **Persistent Holograms:** Crash-safe saves with automatic backups, so holograms survive restarts, crashes and even a damaged file.
 * **Rich Text Formatting:** MiniMessage gradients, hex colors, and rainbows on every line, plus legacy `&` color codes.
 * **Built-in Placeholders:** Real-time server and player information with no external API.
 * **Scoreboard Leaderboards:** Show the top players from any objective, with named themes for styling.
@@ -16,7 +16,7 @@ Inspired by Advanced Holograms, Elite Holograms targets Forge (1.19.2, 1.20.1), 
 * **Animated Lines:** Cycle a line through multiple frames on a timer.
 * **Backlights:** Light up a hologram at night without overwriting the surrounding build.
 * **Fixed Holograms:** Anchor a hologram to a rotation so it reads like a wall sign instead of turning to follow each player.
-* **Clickable Holograms:** Run a command when a player clicks a hologram - warps, shops, quest turn-ins. Works on both display types.
+* **Clickable Holograms:** Run a command when a player clicks a hologram, for warps, shops and quest turn-ins. Works on both display types.
 * **Advanced Permissions:** LuckPerms and FTB Ranks support, with OP level 2 fallback.
 * **Tab Completion Everywhere:** Brigadier suggestions for IDs, objectives, themes, and parameters.
 * **Performance Optimized:** Runs on its own manager thread with graceful shutdown and minimal overhead.

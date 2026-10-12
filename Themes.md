@@ -22,19 +22,20 @@ When you create a board without naming a theme, the configured `defaultTheme` is
 
 The mod ships with these starter themes, all editable:
 
-* `default` - gold header, yellow ranks, green scores.
-* `ocean` - cool blues.
-* `blood` - warm reds.
-* `mono` - clean greyscale.
-* `gold` - gold and medal tones.
-* `rainbow` - MiniMessage rainbow header with a gold gradient on ranks.
+* `default`: gold header, yellow ranks, green scores.
+* `ocean`: cool blues.
+* `blood`: warm reds.
+* `mono`: clean greyscale.
+* `gold`: gold and medal tones.
+* `rainbow`: MiniMessage rainbow header with a gold gradient on ranks.
 
 ## The Theme File
 
-Themes live in `config/eliteholograms/scoreboard_themes.json`.
+Themes live in `scoreboard_themes.json`, in the Elite Holograms config folder (see [Installation](Installation#storage-and-config-paths)).
 
 * The file is created on first run with inline help.
-* It is never overwritten once it exists, so your edits are preserved.
+* It is never overwritten once it exists, so your edits are preserved. That includes a file with a
+  typo in it: the built-in themes are used until you fix it and run `/eh reload`, and the log says so.
 * Delete it to restore the starter themes.
 * A `defaultTheme` key controls which theme new boards use when none is specified.
 

@@ -2,6 +2,10 @@
 
 Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed by a subcommand. Every command supports tab completion for hologram IDs and relevant parameters.
 
+**Console and command blocks** can run every command except those that act at your own position -
+`create`, `createitem`, `createscoreboard`, `copy`, `movehere`, `near` and `teleport`. From the console,
+use `createat` and `moveto` instead; a scoreboard hologram has to be created in game.
+
 **Permissions:** Access is controlled by the [[Permissions]] system. Players need the matching permission node (e.g. `eliteholograms.create`) or Operator (OP level 2) status when no permissions mod (LuckPerms or FTB Ranks) is present.
 
 ## Creating and Editing
@@ -46,8 +50,8 @@ Elite Holograms uses the main command `/eh` (alias `/eliteholograms`) followed b
 | `/eh click <id> console <command...>` | Run a command elevated. See [[Clickable]] | **`.admin`** |
 | `/eh click <id> none` | Stop the hologram being clickable | `.edit` |
 
-`background` and `display` affect **fixed holograms only** - see [[FixedHolograms]]. `click`
-works on both display types - see [[Clickable]].
+`background` and `display` affect **fixed holograms only** (see [[FixedHolograms]]). `click`
+works on both display types (see [[Clickable]]).
 
 ## Lighting
 
@@ -63,7 +67,7 @@ works on both display types - see [[Clickable]].
 | `/eh near [page]` | List holograms near you | `.near` |
 | `/eh info <id>` | Show details about a hologram | `.info` |
 | `/eh delete <id>` | Delete a hologram | `.delete` |
-| `/eh reload` | Reload holograms and themes from storage | `.admin` |
+| `/eh reload` | Reload holograms and themes from storage, including hand edits to the files | `.admin` |
 
 ## Arguments
 
@@ -101,7 +105,7 @@ Add a line with a placeholder:
 Replace the first line:
 
 ```text
-/eh setline rules_info 1 &cServer Rules - Read Carefully!
+/eh setline rules_info 1 &cServer Rules: Read Carefully!
 ```
 
 Nudge a hologram up by 1.5 blocks:

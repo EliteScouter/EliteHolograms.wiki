@@ -7,7 +7,7 @@ Create color gradients on your holograms!
 
 ```
 /eh create gradient1 <gradient:#FF6B35:#F7931E>VIP SHOP</gradient>
-/eh create rainbow <rainbow>✦ PREMIUM SERVER ✦</rainbow>
+/eh create rainbow <rainbow>PREMIUM SERVER</rainbow>
 ```
 
 ### Common Gradient Combinations
@@ -43,7 +43,7 @@ Create color gradients on your holograms!
 
 ### Rainbow
 ```
-/eh create rainbow <rainbow>✦ RAINBOW TEXT ✦</rainbow>
+/eh create rainbow <rainbow>RAINBOW TEXT</rainbow>
 ```
 
 ## Mixing Legacy & Modern Formatting
@@ -54,9 +54,9 @@ Both legacy `&` codes and MiniMessage tags work on the same line:
 ```
 
 ## Tips
-1. **Gradients look best on longer text** - short text won't show smooth transitions.
+1. **Gradients look best on longer text:** short text won't show smooth transitions.
 2. **Use hex colors** for precise control: `<gradient:#FF6B35:#F7931E>`
-3. **Mix syntaxes freely** - one line can have `&` codes and `<gradient>` tags.
+3. **Mix syntaxes freely:** one line can have `&` codes and `<gradient>` tags.
 
 ## Full Documentation
 For advanced MiniMessage features, see the [Adventure MiniMessage Documentation](https://docs.adventure.kyori.net/minimessage/format.html).

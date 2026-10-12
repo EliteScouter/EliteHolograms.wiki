@@ -57,18 +57,18 @@ This page lists common issues encountered with Elite Holograms and their potenti
         1.19.2 has no `/eh click` command at all.** Every other edition supports it. See [[Clickable]].
 *   **Solution 2: No click command is set.**
     *   Run `/eh info <id>` to check. If you set one before updating to 1.3.0 on a *scoreboard*
-        hologram, set it again - older `scoreboard_holograms.json` files have no field to restore
+        hologram, set it again, because older `scoreboard_holograms.json` files have no field to restore
         it from.
 *   **Solution 3: You are out of range.**
     *   The hitbox only exists while the hologram is spawned for you. Walk closer and try again.
 *   **Solution 4: The command itself is failing.**
     *   Test it from the console. Remember it is written **without a leading slash**, and that
-        `set` runs it as the clicking player - so if the player lacks permission for it, nothing
+        `set` runs it as the clicking player, so if the player lacks permission for it, nothing
         happens. Use `console` for commands players cannot run themselves, which needs
         `eliteholograms.admin` to set up.
 *   **Solution 5: Your arm swings but nothing runs.**
     *   That was a bug in builds before 1.3.0, where a stale hitbox saved into the chunk
-        outlived its hologram. Update to 1.3.0 - the leftover is cleaned up the next time it is
+        outlived its hologram. Update to 1.3.0, and the leftover is cleaned up the next time it is
         clicked.
 
 **Issue: `/eh display` or `/eh background` seems to do nothing.**
@@ -82,8 +82,12 @@ This page lists common issues encountered with Elite Holograms and their potenti
 **Issue: A scoreboard theme is not applying or is "unknown".**
 
 *   **Solution 1: Theme name not recognized.**
-    *   Theme names must match an entry in `config/eliteholograms/scoreboard_themes.json`. Use tab completion on `/eh settheme <id>` to see valid names.
-*   **Solution 2: Edited the file but nothing changed.**
+    *   Theme names must match an entry in `scoreboard_themes.json`. Use tab completion on `/eh settheme <id>` to see valid names.
+*   **Solution 2: The file has a typo.**
+    *   If `scoreboard_themes.json` cannot be read, the built-in themes are used instead and the startup
+        log says `scoreboard_themes.json could not be read`. Your file is left untouched. Fix the JSON
+        (a missing comma or bracket is the usual cause) and run `/eh reload`.
+*   **Solution 3: Edited the file but nothing changed.**
     *   Run `/eh reload` to re-read themes from disk without a restart. The board re-renders using its saved theme. See [[Themes]].
 
 **Issue: Server is lagging or crashing.**
@@ -94,6 +98,39 @@ This page lists common issues encountered with Elite Holograms and their potenti
     *   Having an extremely large number of holograms with frequently updating placeholders *could* contribute to load, but this is rare for typical usage.
 *   **Solution 3: Report the Issue.**
     *   If you suspect a bug within Elite Holograms, please gather relevant logs (latest.log, debug.log, crash reports if any) and [report it on our GitHub Issues page](https://github.com/EliteScouter/EliteHolograms/issues) with as much detail as possible, including your mod list and steps to reproduce the problem.
+
+## Storage and Recovery
+
+The files live in the folder listed on [Installation](Installation#storage-and-config-paths).
+
+**Issue: Holograms are missing after a crash or power cut.**
+
+*   **Solution 1: Check the log for a restore.**
+    *   On 1.3.0 and later, a damaged `holograms.json` or `scoreboard_holograms.json` is restored from its
+        `.bak` automatically. Look for `Restored holograms from the backup` in the startup log.
+*   **Solution 2: Recover from the kept copy.**
+    *   A file that could not be read is never overwritten. It is kept as `<name>.corrupt-<timestamp>`.
+        If the backup was also unusable, that copy still holds everything that was in the file. Repair
+        the JSON (usually a truncated end), put it back under the original name, and restart.
+
+**Issue: A hologram disappeared after removing a mod.**
+
+*   **Solution:** It is not deleted. A hologram or board in a dimension that is no longer loaded stays in
+    the file untouched, and the startup log names it (look for `Keeping hologram` or `Keeping
+    scoreboard hologram`). Reinstall the mod and it comes back, or move it by editing its world in the
+    file and running `/eh reload`.
+
+**Issue: I edited `holograms.json` by hand and my change was lost.**
+
+*   **Solution:** Apply hand edits with `/eh reload` (or a restart). Before 1.3.0, `/eh reload` saved what
+    was in memory before reading the file, which overwrote the edit; it now notices the file changed
+    and loads it instead. Avoid editing while players are actively changing holograms in game, since
+    their changes are saved as they happen.
+
+**Issue: A scoreboard I deleted comes back after a restart.**
+
+*   **Solution:** Update to 1.3.0. Earlier builds never wrote an empty board list, so deleting the last
+    board did not reach the disk.
 
 ## Permissions Issues
 
@@ -115,7 +152,7 @@ This page lists common issues encountered with Elite Holograms and their potenti
 If you encounter an issue not listed here, or if the provided solutions do not help, please help us by reporting it!
 
 1.  **Gather Information:**
-    *   Elite Holograms version, Minecraft version, Forge/NeoForge version.
+    *   Elite Holograms version, Minecraft version, and your Forge, NeoForge or Fabric version.
     *   A list of other mods installed.
     *   Relevant server logs (`logs/latest.log`, `logs/debug.log`).
     *   Crash report if the game crashed.

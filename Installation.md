@@ -49,6 +49,37 @@ Elite Holograms works in single-player worlds, modpacks, and on multiplayer serv
 
 ## Storage and Config Paths
 
-* Holograms and config live under `config/eliteholograms`.
-* Scoreboard holograms save to `config/eliteholograms/scoreboard_holograms.json`.
-* Scoreboard themes live in `config/eliteholograms/scoreboard_themes.json` (created on first run, never overwritten once it exists).
+Everything lives in one folder under your server or instance `config` directory. The folder name
+differs by edition:
+
+| Edition | Folder |
+| --- | --- |
+| Forge 1.19.2 | `config/eliteholograms/` |
+| Forge 1.20.1, Fabric 1.20.1 | `config/elite-holograms/` |
+| NeoForge 1.21.1, 26.1, 26.2 | `config/eliteholograms/` |
+
+Inside it:
+
+* `holograms.json`: every regular and item hologram.
+* `scoreboard_holograms.json`: every scoreboard hologram. Boards are kept here, **not** in
+  `holograms.json`, so copy both when moving a setup between servers.
+* `scoreboard_themes.json`: the scoreboard themes. Created on first run and never overwritten once it
+  exists. See [[Themes]].
+* `holograms.json.bak`, `scoreboard_holograms.json.bak`: the previous version of each file, refreshed
+  on every save.
+
+The Forge 1.20.1 and Fabric editions also read a `storage_location` setting from `config.json` in that
+folder, if you want to keep the holograms somewhere else.
+
+### How your holograms are protected
+
+* **Saves are crash-safe.** Each save writes a complete temporary file, flushes it to disk and swaps it
+  in with one atomic move, so a crash or power cut leaves either the old version or the new one.
+* **A damaged file is recovered automatically** from its `.bak` on the next start, and the damaged
+  copy is kept as `<name>.corrupt-<timestamp>` rather than overwritten.
+* **Holograms in a missing world are kept.** A hologram or board whose dimension isn't loaded (a
+  modded dimension whose mod was removed, say) stays in the file untouched and comes back when the
+  dimension does.
+* **Hand edits are safe.** Edit either JSON file while the server runs and apply it with `/eh reload`.
+
+See [Troubleshooting](Troubleshooting#storage-and-recovery) if something has gone missing.

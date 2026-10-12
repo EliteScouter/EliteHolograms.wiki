@@ -1,7 +1,7 @@
 # Clickable Holograms
 
 A hologram can run a command when a player right-clicks it. Use it for warp signs, shop buttons,
-quest turn-ins, rule confirmations - anything that used to need a sign and a pressure plate.
+quest turn-ins, rule confirmations, or anything that used to need a sign and a pressure plate.
 
 Clicking works on **both fixed and player-facing holograms**. Unlike the settings on
 [[FixedHolograms]], it is not tied to a display type.
@@ -64,7 +64,7 @@ This is the important distinction on a public server.
 ## How It Works
 
 Clicking is backed by an invisible `minecraft:interaction` entity placed over the hologram's text.
-That is a real, inert vanilla entity - no AI, no ticking, no collision, nothing rendered - and it
+That is a real, inert vanilla entity (no AI, no ticking, no collision, nothing rendered), and it
 makes the normal interaction events fire on their own. This is why clickable holograms need **no
 client mod** and behave the same on Forge, NeoForge and Fabric.
 
@@ -73,7 +73,7 @@ A few consequences worth knowing:
 * The hitbox is created when the hologram spawns for a player and removed when it despawns, so a
   hologram has to be **in range** for clicking to do anything.
 * The hitbox is sized from the longest line and the number of lines, then clamped, so a very long
-  line does not create a box players bump into from across the room. It is an approximation - the
+  line does not create a box players bump into from across the room. It is an approximation, because the
   font lives on the client, so the server cannot measure the text exactly.
 * Hitboxes are **never saved to the world**. They are rebuilt on demand, so they cannot accumulate
   in your region files, and one left behind by an older build is cleaned up when it is next
